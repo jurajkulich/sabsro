@@ -26,6 +26,9 @@ import bushingsOld from '../assets/carousel/15.jpg'
 
 type Localized = { sk: string; en: string }
 
+/** Material and process are kept here but hidden on the site for now; set true to show them again. */
+export const showPartFacts = false
+
 export type Part = {
   src: ImageMetadata
   name: Localized

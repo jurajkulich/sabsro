@@ -3,7 +3,7 @@ import Layout from '@layouts/Layout.astro'
 import { getImage } from 'astro:assets'
 import { getLocale } from 'astro-i18n-aut'
 import PartsShowcase from '@components/partsShowcase.astro'
-import { parts } from '../data/parts'
+import { parts, showPartFacts } from '../data/parts'
 
 export function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'sk' } }]
@@ -54,7 +54,9 @@ const schema = {
     '@type': 'ImageObject',
     contentUrl: new URL(item.full.src, siteURL).toString(),
     name: item.name[locale],
-    caption: [item.name, item.material, item.process].flatMap((f) => (f ? [`${f[locale]}.`] : [])).join(' '),
+    caption: (showPartFacts ? [item.name, item.material, item.process] : [item.name])
+      .flatMap((f) => (f ? [`${f[locale]}.`] : []))
+      .join(' '),
   })),
 }
 ---

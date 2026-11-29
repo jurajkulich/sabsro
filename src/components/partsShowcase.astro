@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets'
 import Arrow from './ui/arrow.astro'
 import SheetRule from './ui/sheetRule.astro'
-import type { Part } from '../data/parts'
+import { showPartFacts, type Part } from '../data/parts'
 
 type Item = Part & { full: { src: string }; views: { src: string; width: number }[]; ratio: number }
 const { locale: rawLocale, items } = Astro.props as { locale: string; items: Item[] }
@@ -64,7 +64,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
               >
                 <Image
                   src={item.src}
-                  alt={item.material ? `${item.name[locale]}, ${item.material[locale].toLowerCase()}` : item.name[locale]}
+                  alt={showPartFacts && item.material ? `${item.name[locale]}, ${item.material[locale].toLowerCase()}` : item.name[locale]}
                   width={720}
                   height={900}
                   fit="cover"
@@ -80,20 +80,22 @@ const pad = (n: number) => String(n).padStart(2, '0')
                   <span class="part-no num">{pad(i + 1)}</span>
                   <span class="part-title">{item.name[locale]}</span>
                 </p>
-                <dl class="part-facts">
-                  {item.material && (
-                    <div>
-                      <dt>{t.material}</dt>
-                      <dd>{item.material[locale]}</dd>
-                    </div>
-                  )}
-                  {item.process && (
-                    <div>
-                      <dt>{t.process}</dt>
-                      <dd>{item.process[locale]}</dd>
-                    </div>
-                  )}
-                </dl>
+                {showPartFacts && (
+                  <dl class="part-facts">
+                    {item.material && (
+                      <div>
+                        <dt>{t.material}</dt>
+                        <dd>{item.material[locale]}</dd>
+                      </div>
+                    )}
+                    {item.process && (
+                      <div>
+                        <dt>{t.process}</dt>
+                        <dd>{item.process[locale]}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
               </figcaption>
             </figure>
           </li>
