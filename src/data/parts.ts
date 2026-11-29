@@ -1,9 +1,8 @@
 // Example parts: real photos of work from the shop, shown on /parts (and the first four on the home page).
 // A showcase, not a catalogue of what the shop can make; the page copy says so.
 //
-// DRAFT (2026-11-28): every `material` and `process` below was read off the photo, not supplied by the
-// owners. They are pending the owners' check; flip `verified` to true per entry once confirmed or corrected.
-// The part names of the four older photos (12–15, formerly carousel_1/2/4/5) were client-confirmed on 2026-11-16.
+// Names, materials and processes are the owners' own, supplied on 2026-11-29. Where they gave no material
+// or process for a part, the field is left out and the page shows nothing for it rather than a guess.
 //
 // Each photo file is named by the part's number on /parts (its place in this array, 01.jpg, 02.jpg, …):
 // reorder the array and rename the files with it.
@@ -30,126 +29,121 @@ type Localized = { sk: string; en: string }
 export type Part = {
   src: ImageMetadata
   name: Localized
-  material: Localized
-  process: Localized
+  material?: Localized
+  process?: Localized
   /** Crop anchor for the 4:5 plate when the subject is off-centre (sharp: 'top', 'left', 'attention', …). */
   position?: string
-  verified: boolean
 }
 
 export const parts: Part[] = [
   {
     src: flangedHubs,
-    name: { sk: 'Prírubové náboje', en: 'Flanged hubs' },
-    material: { sk: 'Nehrdzavejúca oceľ', en: 'Stainless steel' },
+    name: { sk: 'Príruby', en: 'Flanges' },
+    material: { sk: 'Oceľ S355', en: 'S355 steel' },
     process: {
-      sk: 'CNC sústruženie, vŕtanie na rozstupovej kružnici, frézovanie plôšok',
-      en: 'CNC turning, drilling on a bolt circle, milled flats',
+      sk: 'Sústruženie, frézovanie, vŕtanie, rezanie závitov',
+      en: 'Turning, milling, drilling, thread cutting',
     },
-    verified: false,
   },
   {
     src: flangedBodies,
-    name: { sk: 'Telesá s prírubou a bočnými otvormi', en: 'Flanged bodies with cross holes' },
-    material: { sk: 'Nehrdzavejúca oceľ', en: 'Stainless steel' },
-    process: { sk: 'CNC sústruženie, vŕtanie a rezanie závitov', en: 'CNC turning, drilling and tapping' },
-    verified: false,
+    name: { sk: 'Príruby s bočnými otvormi', en: 'Flanges with cross holes' },
+    material: { sk: 'Oceľ S355', en: 'S355 steel' },
+    process: {
+      sk: 'Sústruženie, frézovanie, vŕtanie, rezanie závitov',
+      en: 'Turning, milling, drilling, thread cutting',
+    },
   },
   {
     src: groundShafts,
-    name: { sk: 'Brúsené hriadele', en: 'Ground shafts' },
-    material: { sk: 'Oceľ', en: 'Steel' },
-    process: { sk: 'CNC sústruženie, brúsenie do kruhu', en: 'CNC turning, cylindrical grinding' },
-    verified: false,
+    name: { sk: 'Brúsené hriadele s tvrdochrómom', en: 'Hard-chromed ground shafts' },
+    material: { sk: 'Oceľ 42CrMo4', en: '42CrMo4 steel' },
+    process: {
+      sk: 'Sústruženie, podbrusovanie, nanášanie tvrdochrómu, brúsenie',
+      en: 'Turning, pre-grinding, hard chrome plating, grinding',
+    },
   },
   {
     src: rails,
-    name: { sk: 'Montážne lišty s výrezmi', en: 'Mounting rails with cut-outs' },
+    name: { sk: 'Hliníkové platničky s frézovanými okienkami', en: 'Aluminium plates with milled windows' },
     material: { sk: 'Hliník', en: 'Aluminium' },
-    process: { sk: 'CNC frézovanie', en: 'CNC milling' },
-    verified: false,
+    process: { sk: 'Frézovanie', en: 'Milling' },
   },
   {
     src: oneOffs,
-    name: { sk: 'Kusové diely: puzdrá, krúžky, dýza', en: 'One-off parts: housings, rings, a nozzle' },
-    material: { sk: 'Oceľ, nehrdzavejúca oceľ', en: 'Steel, stainless steel' },
-    process: { sk: 'CNC sústruženie a frézovanie', en: 'CNC turning and milling' },
-    verified: false,
+    name: { sk: 'Rôzne diely', en: 'Assorted parts' },
+    material: { sk: 'Oceľ S355', en: 'S355 steel' },
+    process: {
+      sk: 'Sústruženie, frézovanie, vŕtanie, rezanie závitov',
+      en: 'Turning, milling, drilling, thread cutting',
+    },
   },
   {
     src: plastics,
-    name: { sk: 'Diely z technických plastov', en: 'Technical plastic parts' },
-    material: { sk: 'Technické plasty (PE, POM, PA)', en: 'Technical plastics (PE, POM, PA)' },
-    process: { sk: 'CNC sústruženie a frézovanie', en: 'CNC turning and milling' },
-    verified: false,
+    name: { sk: 'Rôzne výrobky z plastov', en: 'Assorted plastic parts' },
+    material: { sk: 'POM, PA6, PA6-GF15, PE500, teflón', en: 'POM, PA6, PA6-GF15, PE500, PTFE' },
   },
   {
     src: sprockets,
-    name: { sk: 'Reťazové kolesá', en: 'Chain sprockets' },
-    material: { sk: 'Oceľ', en: 'Steel' },
-    process: {
-      sk: 'Sústruženie, frézovanie ozubenia, obrážanie drážky',
-      en: 'Turning, tooth milling, keyway slotting',
-    },
-    verified: false,
+    name: { sk: 'Ozubené kolesá', en: 'Sprockets and gears' },
+    material: { sk: 'Oceľ S355', en: 'S355 steel' },
+    process: { sk: 'Sústruženie, frézovanie, obrážanie drážky', en: 'Turning, milling, keyway slotting' },
   },
   {
     src: pulleys,
-    name: { sk: 'Remenice a ozubené koleso', en: 'Pulleys and a spur gear' },
-    material: { sk: 'Oceľ, hliník', en: 'Steel, aluminium' },
-    process: { sk: 'Sústruženie, obrážanie drážky', en: 'Turning, keyway slotting' },
-    verified: false,
+    name: { sk: 'Remenica a ozubené kolesá', en: 'Pulley and gears' },
+    material: {
+      sk: 'Hliníková zliatina AW6040 (remenica), oceľ 14220 (ozubené kolesá)',
+      en: 'AW6040 aluminium alloy (pulley), 14220 steel (gears)',
+    },
+    process: {
+      sk: 'Sústruženie, frézovanie, odvaľovanie ozubenia, obrážanie drážky, nitridovanie',
+      en: 'Turning, milling, gear hobbing, keyway slotting, nitriding',
+    },
   },
   {
     src: pinSleeves,
-    name: { sk: 'Čap, drážkované puzdrá a podložka', en: 'Pin, slotted sleeves and a washer' },
-    material: { sk: 'Oceľ, čiernená', en: 'Steel, black oxide' },
-    process: { sk: 'Sústruženie, frézovanie drážok, vŕtanie', en: 'Turning, slot milling, drilling' },
-    verified: false,
+    name: { sk: 'Brúsené diely a čap', en: 'Ground parts and a pin' },
+    material: { sk: 'Oceľ 100Cr6, 14220, 42CrMo4', en: '100Cr6, 14220 and 42CrMo4 steel' },
+    process: {
+      sk: 'Rôzne tepelné úpravy (žíhanie, kalenie), brúsenie',
+      en: 'Various heat treatments (annealing, hardening), grinding',
+    },
   },
   {
     src: collar,
-    name: { sk: 'Delená upínacia objímka', en: 'Split clamping collar' },
-    material: { sk: 'Nehrdzavejúca oceľ', en: 'Stainless steel' },
+    name: { sk: 'Upínač', en: 'Clamp' },
+    material: { sk: 'Nehrdzavejúca oceľ 1.4301', en: '1.4301 stainless steel' },
     process: {
-      sk: 'Sústruženie, frézovanie, vŕtanie a rezanie závitov',
-      en: 'Turning, milling, drilling and tapping',
+      sk: 'Sústruženie, frézovanie, vŕtanie, rezanie závitov, pílenie',
+      en: 'Turning, milling, drilling, thread cutting, sawing',
     },
-    verified: false,
   },
   {
     src: hub,
-    name: { sk: 'Náboj s drážkou pre pero', en: 'Hub with keyway' },
-    material: { sk: 'Oceľ', en: 'Steel' },
-    process: { sk: 'Sústruženie, obrážanie drážky', en: 'Turning, keyway slotting' },
-    verified: false,
+    name: { sk: 'Náboj s drážkou', en: 'Hub with keyway' },
+    material: { sk: 'Nehrdzavejúca oceľ 1.4404', en: '1.4404 stainless steel' },
+    process: { sk: 'Sústruženie, vŕtanie, obrážanie drážky', en: 'Turning, drilling, keyway slotting' },
   },
   {
     src: shaftsOld,
-    name: { sk: 'Sústružené a frézované hriadele', en: 'Turned and milled shafts' },
-    material: { sk: 'Oceľ', en: 'Steel' },
-    process: { sk: 'CNC sústruženie, frézovanie', en: 'CNC turning, milling' },
-    verified: false,
+    name: { sk: 'Hriadele', en: 'Shafts' },
+    material: { sk: 'Nehrdzavejúca oceľ 1.4571', en: '1.4571 stainless steel' },
+    process: { sk: 'Sústruženie, 4-osové frézovanie drážky', en: 'Turning, 4-axis milling of the slot' },
   },
   {
     src: sprocketsOld,
-    name: { sk: 'Reťazové kolesá s drážkou pre pero', en: 'Sprockets with keyways' },
-    material: { sk: 'Oceľ', en: 'Steel' },
-    process: { sk: 'Frézovanie ozubenia, obrážanie drážky', en: 'Tooth milling, keyway slotting' },
-    verified: false,
+    name: { sk: 'Ozubené kolesá s drážkou', en: 'Sprockets with keyways' },
   },
   {
     src: ringOld,
-    name: { sk: 'Drážkovaný prstenec', en: 'Slotted ring' },
+    name: { sk: 'Chladič s vonkajšími a vnútornými drážkami', en: 'Heat sink with outer and inner grooves' },
     material: { sk: 'Hliník', en: 'Aluminium' },
-    process: { sk: 'CNC sústruženie, frézovanie drážok', en: 'CNC turning, slot milling' },
-    verified: false,
   },
   {
     src: bushingsOld,
-    name: { sk: 'Sústružené puzdrá, malá séria', en: 'Turned bushings, small series' },
-    material: { sk: 'Nehrdzavejúca oceľ', en: 'Stainless steel' },
-    process: { sk: 'CNC sústruženie', en: 'CNC turning' },
-    verified: false,
+    name: { sk: 'Puzdrá', en: 'Bushings' },
+    material: { sk: 'Oceľ 15230', en: '15230 steel' },
+    process: { sk: 'Zinkovanie', en: 'Zinc plating' },
   },
 ]

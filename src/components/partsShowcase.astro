@@ -64,7 +64,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
               >
                 <Image
                   src={item.src}
-                  alt={`${item.name[locale]}, ${item.material[locale].toLowerCase()}`}
+                  alt={item.material ? `${item.name[locale]}, ${item.material[locale].toLowerCase()}` : item.name[locale]}
                   width={720}
                   height={900}
                   fit="cover"
@@ -81,14 +81,18 @@ const pad = (n: number) => String(n).padStart(2, '0')
                   <span class="part-title">{item.name[locale]}</span>
                 </p>
                 <dl class="part-facts">
-                  <div>
-                    <dt>{t.material}</dt>
-                    <dd>{item.material[locale]}</dd>
-                  </div>
-                  <div>
-                    <dt>{t.process}</dt>
-                    <dd>{item.process[locale]}</dd>
-                  </div>
+                  {item.material && (
+                    <div>
+                      <dt>{t.material}</dt>
+                      <dd>{item.material[locale]}</dd>
+                    </div>
+                  )}
+                  {item.process && (
+                    <div>
+                      <dt>{t.process}</dt>
+                      <dd>{item.process[locale]}</dd>
+                    </div>
+                  )}
                 </dl>
               </figcaption>
             </figure>

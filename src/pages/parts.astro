@@ -54,7 +54,7 @@ const schema = {
     '@type': 'ImageObject',
     contentUrl: new URL(item.full.src, siteURL).toString(),
     name: item.name[locale],
-    caption: `${item.name[locale]}. ${item.material[locale]}. ${item.process[locale]}.`,
+    caption: [item.name, item.material, item.process].flatMap((f) => (f ? [`${f[locale]}.`] : [])).join(' '),
   })),
 }
 ---
