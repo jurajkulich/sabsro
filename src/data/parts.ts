@@ -4,7 +4,7 @@
 // Names, materials and processes are the owners' own, supplied on 2026-11-29. Where they gave no material
 // or process for a part, the field is left out and the page shows nothing for it rather than a guess.
 //
-// Each photo file is named by the part's number on /parts (its place in this array, 01.jpg, 02.jpg, …):
+// Each photo file is named by the part's place in this array (01.jpg, 02.jpg, …):
 // reorder the array and rename the files with it.
 
 import type { ImageMetadata } from 'astro'
