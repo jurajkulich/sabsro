@@ -59,7 +59,7 @@ export const parts: Part[] = [
   },
   {
     src: groundShafts,
-    name: { sk: 'Brúsené hriadele s tvrdochrómom', en: 'Hard-chromed ground shafts' },
+    name: { sk: 'Brúsené hriadele', en: 'Ground shafts' },
     material: { sk: 'Oceľ 42CrMo4', en: '42CrMo4 steel' },
     process: {
       sk: 'Sústruženie, podbrusovanie, nanášanie tvrdochrómu, brúsenie',
