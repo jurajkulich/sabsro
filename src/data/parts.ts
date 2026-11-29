@@ -10,19 +10,20 @@
 import type { ImageMetadata } from 'astro'
 import flangedHubs from '../assets/carousel/01.jpg'
 import flangedBodies from '../assets/carousel/02.jpg'
-import bushingsOld from '../assets/carousel/03.jpg'
-import sprocketsOld from '../assets/carousel/04.jpg'
-import oneOffs from '../assets/carousel/05.jpg'
-import groundShafts from '../assets/carousel/06.jpg'
-import pulleys from '../assets/carousel/07.jpg'
-import sprockets from '../assets/carousel/08.jpg'
-import plastics from '../assets/carousel/09.jpg'
-import collar from '../assets/carousel/10.jpg'
-import hub from '../assets/carousel/11.jpg'
-import pinSleeves from '../assets/carousel/12.jpg'
-import rails from '../assets/carousel/13.jpg'
-import shaftsOld from '../assets/carousel/14.jpg'
-import ringOld from '../assets/carousel/15.jpg'
+import drilledPlates from '../assets/carousel/03.jpg'
+import bushingsOld from '../assets/carousel/04.jpg'
+import sprocketsOld from '../assets/carousel/05.jpg'
+import oneOffs from '../assets/carousel/06.jpg'
+import groundShafts from '../assets/carousel/07.jpg'
+import pulleys from '../assets/carousel/08.jpg'
+import sprockets from '../assets/carousel/09.jpg'
+import plastics from '../assets/carousel/10.jpg'
+import collar from '../assets/carousel/11.jpg'
+import hub from '../assets/carousel/12.jpg'
+import pinSleeves from '../assets/carousel/13.jpg'
+import rails from '../assets/carousel/14.jpg'
+import shaftsOld from '../assets/carousel/15.jpg'
+import ringOld from '../assets/carousel/16.jpg'
 
 type Localized = { sk: string; en: string }
 
@@ -56,6 +57,10 @@ export const parts: Part[] = [
       sk: 'Sústruženie, frézovanie, vŕtanie, rezanie závitov',
       en: 'Turning, milling, drilling, thread cutting',
     },
+  },
+  {
+    src: drilledPlates,
+    name: { sk: 'Vŕtané dosky', en: 'Drilled plates' },
   },
   {
     src: bushingsOld,
