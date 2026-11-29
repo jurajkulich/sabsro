@@ -10,19 +10,19 @@
 import type { ImageMetadata } from 'astro'
 import flangedHubs from '../assets/carousel/01.jpg'
 import flangedBodies from '../assets/carousel/02.jpg'
-import groundShafts from '../assets/carousel/03.jpg'
-import rails from '../assets/carousel/04.jpg'
+import bushingsOld from '../assets/carousel/03.jpg'
+import sprocketsOld from '../assets/carousel/04.jpg'
 import oneOffs from '../assets/carousel/05.jpg'
-import plastics from '../assets/carousel/06.jpg'
-import sprockets from '../assets/carousel/07.jpg'
-import pulleys from '../assets/carousel/08.jpg'
-import pinSleeves from '../assets/carousel/09.jpg'
+import groundShafts from '../assets/carousel/06.jpg'
+import pulleys from '../assets/carousel/07.jpg'
+import sprockets from '../assets/carousel/08.jpg'
+import plastics from '../assets/carousel/09.jpg'
 import collar from '../assets/carousel/10.jpg'
 import hub from '../assets/carousel/11.jpg'
-import shaftsOld from '../assets/carousel/12.jpg'
-import sprocketsOld from '../assets/carousel/13.jpg'
-import ringOld from '../assets/carousel/14.jpg'
-import bushingsOld from '../assets/carousel/15.jpg'
+import pinSleeves from '../assets/carousel/12.jpg'
+import rails from '../assets/carousel/13.jpg'
+import shaftsOld from '../assets/carousel/14.jpg'
+import ringOld from '../assets/carousel/15.jpg'
 
 type Localized = { sk: string; en: string }
 
@@ -58,19 +58,14 @@ export const parts: Part[] = [
     },
   },
   {
-    src: groundShafts,
-    name: { sk: 'Brúsené hriadele', en: 'Ground shafts' },
-    material: { sk: 'Oceľ 42CrMo4', en: '42CrMo4 steel' },
-    process: {
-      sk: 'Sústruženie, podbrusovanie, nanášanie tvrdochrómu, brúsenie',
-      en: 'Turning, pre-grinding, hard chrome plating, grinding',
-    },
+    src: bushingsOld,
+    name: { sk: 'Puzdrá', en: 'Bushings' },
+    material: { sk: 'Oceľ 15230', en: '15230 steel' },
+    process: { sk: 'Zinkovanie', en: 'Zinc plating' },
   },
   {
-    src: rails,
-    name: { sk: 'Hliníkové platničky s frézovanými okienkami', en: 'Aluminium plates with milled windows' },
-    material: { sk: 'Hliník', en: 'Aluminium' },
-    process: { sk: 'Frézovanie', en: 'Milling' },
+    src: sprocketsOld,
+    name: { sk: 'Ozubené kolesá s drážkou', en: 'Sprockets with keyways' },
   },
   {
     src: oneOffs,
@@ -82,15 +77,13 @@ export const parts: Part[] = [
     },
   },
   {
-    src: plastics,
-    name: { sk: 'Rôzne výrobky z plastov', en: 'Assorted plastic parts' },
-    material: { sk: 'POM, PA6, PA6-GF15, PE500, teflón', en: 'POM, PA6, PA6-GF15, PE500, PTFE' },
-  },
-  {
-    src: sprockets,
-    name: { sk: 'Ozubené kolesá', en: 'Sprockets and gears' },
-    material: { sk: 'Oceľ S355', en: 'S355 steel' },
-    process: { sk: 'Sústruženie, frézovanie, obrážanie drážky', en: 'Turning, milling, keyway slotting' },
+    src: groundShafts,
+    name: { sk: 'Brúsené hriadele', en: 'Ground shafts' },
+    material: { sk: 'Oceľ 42CrMo4', en: '42CrMo4 steel' },
+    process: {
+      sk: 'Sústruženie, podbrusovanie, nanášanie tvrdochrómu, brúsenie',
+      en: 'Turning, pre-grinding, hard chrome plating, grinding',
+    },
   },
   {
     src: pulleys,
@@ -105,13 +98,15 @@ export const parts: Part[] = [
     },
   },
   {
-    src: pinSleeves,
-    name: { sk: 'Brúsené diely a čap', en: 'Ground parts and a pin' },
-    material: { sk: 'Oceľ 100Cr6, 14220, 42CrMo4', en: '100Cr6, 14220 and 42CrMo4 steel' },
-    process: {
-      sk: 'Rôzne tepelné úpravy (žíhanie, kalenie), brúsenie',
-      en: 'Various heat treatments (annealing, hardening), grinding',
-    },
+    src: sprockets,
+    name: { sk: 'Ozubené kolesá', en: 'Sprockets and gears' },
+    material: { sk: 'Oceľ S355', en: 'S355 steel' },
+    process: { sk: 'Sústruženie, frézovanie, obrážanie drážky', en: 'Turning, milling, keyway slotting' },
+  },
+  {
+    src: plastics,
+    name: { sk: 'Rôzne výrobky z plastov', en: 'Assorted plastic parts' },
+    material: { sk: 'POM, PA6, PA6-GF15, PE500, teflón', en: 'POM, PA6, PA6-GF15, PE500, PTFE' },
   },
   {
     src: collar,
@@ -129,24 +124,29 @@ export const parts: Part[] = [
     process: { sk: 'Sústruženie, vŕtanie, obrážanie drážky', en: 'Turning, drilling, keyway slotting' },
   },
   {
+    src: pinSleeves,
+    name: { sk: 'Brúsené diely a čap', en: 'Ground parts and a pin' },
+    material: { sk: 'Oceľ 100Cr6, 14220, 42CrMo4', en: '100Cr6, 14220 and 42CrMo4 steel' },
+    process: {
+      sk: 'Rôzne tepelné úpravy (žíhanie, kalenie), brúsenie',
+      en: 'Various heat treatments (annealing, hardening), grinding',
+    },
+  },
+  {
+    src: rails,
+    name: { sk: 'Hliníkové platničky s frézovanými okienkami', en: 'Aluminium plates with milled windows' },
+    material: { sk: 'Hliník', en: 'Aluminium' },
+    process: { sk: 'Frézovanie', en: 'Milling' },
+  },
+  {
     src: shaftsOld,
     name: { sk: 'Hriadele', en: 'Shafts' },
     material: { sk: 'Nehrdzavejúca oceľ 1.4571', en: '1.4571 stainless steel' },
     process: { sk: 'Sústruženie, 4-osové frézovanie drážky', en: 'Turning, 4-axis milling of the slot' },
   },
   {
-    src: sprocketsOld,
-    name: { sk: 'Ozubené kolesá s drážkou', en: 'Sprockets with keyways' },
-  },
-  {
     src: ringOld,
     name: { sk: 'Chladič s vonkajšími a vnútornými drážkami', en: 'Heat sink with outer and inner grooves' },
     material: { sk: 'Hliník', en: 'Aluminium' },
-  },
-  {
-    src: bushingsOld,
-    name: { sk: 'Puzdrá', en: 'Bushings' },
-    material: { sk: 'Oceľ 15230', en: '15230 steel' },
-    process: { sk: 'Zinkovanie', en: 'Zinc plating' },
   },
 ]
