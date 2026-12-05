@@ -12,8 +12,8 @@ const locale = getLocale(Astro.url)
 const about = await getEntry('about', locale + '/about')
 const aboutDescription =
   locale === 'en'
-    ? 'Learn about Švehla a Blaško, a Slovak family-owned machining company with history since 1990 and expertise in CNC and conventional machining.'
-    : 'Spoznajte Švehla a Blaško, slovenskú rodinnú firmu s históriou od roku 1990 a skúsenosťami v CNC aj konvenčnom obrábaní.'
+    ? 'Švehla a Blaško is a Slovak family-owned machining company in Nové Mesto nad Váhom (Trenčín Region), with history since 1990 and expertise in CNC and conventional machining.'
+    : 'Spoznajte Švehla a Blaško, slovenskú rodinnú firmu z Nového Mesta nad Váhom (Trenčiansky kraj) s históriou od roku 1990. Kovoobrábanie: CNC aj konvenčné obrábanie.'
 
 export const prerender = true
 ---

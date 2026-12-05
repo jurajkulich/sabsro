@@ -13,12 +13,12 @@ export const prerender = true
 const locale = getLocale(Astro.url)
 const homeTitle =
   locale === 'en'
-    ? 'CNC Milling and Turning in Slovakia'
-    : 'CNC frézovanie a sústruženie na Slovensku'
+    ? 'CNC Machining, Milling and Turning in Slovakia'
+    : 'Kovoobrábanie a CNC obrábanie na Slovensku'
 const homeDescription =
   locale === 'en'
-    ? 'CNC milling and turning services in Slovakia for prototypes and small batches. Short lead times and an inspection report with every batch.'
-    : 'CNC frézovanie a sústruženie na Slovensku pre prototypy a menšie série. Krátke dodacie termíny a protokol z kontroly ku každej sérii.'
+    ? 'CNC machining in Slovakia (Nové Mesto nad Váhom, Trenčín Region): milling, turning and grinding for prototypes and series. Short lead times and an inspection report with every batch.'
+    : 'Kovoobrábanie na Slovensku, Nové Mesto nad Váhom (Trenčiansky kraj): CNC frézovanie, sústruženie a brúsenie pre prototypy aj série. Krátke termíny a protokol z kontroly ku každej sérii.'
 ---
 
 <Layout title={homeTitle} description={homeDescription}>

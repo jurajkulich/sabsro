@@ -55,8 +55,8 @@ const withBasePath = (path: string) => {
 
 const defaultDescription =
   locale === 'en'
-    ? 'Family-run CNC milling and turning in Slovakia. Prototypes and small series, short lead times and an inspection report with every batch.'
-    : 'Rodinná firma pre CNC frézovanie a sústruženie na Slovensku. Prototypy a menšie série, krátke dodacie termíny a protokol z kontroly ku každej sérii.'
+    ? 'Family-run CNC machining shop in Nové Mesto nad Váhom, Trenčín Region, Slovakia. CNC milling and turning for prototypes and series, short lead times and an inspection report with every batch.'
+    : 'Rodinná firma pre kovoobrábanie v Novom Meste nad Váhom, Trenčiansky kraj, Slovensko. CNC frézovanie a sústruženie pre prototypy aj série, krátke dodacie termíny a protokol z kontroly ku každej sérii.'
 
 const {
   title = '',
@@ -71,7 +71,7 @@ const resolvedImageWithDomain = new URL(withBasePath(image), siteURL).toString()
 const makeTitle = title
   ? `${title} | ${siteName}`
   : locale === 'en'
-    ? `${siteName} - Metalworking`
+    ? `${siteName} - CNC Machining`
     : `${siteName} - Kovoobrábanie`
 
 const homeURL = new URL(`${basePath}/`, siteURL).toString()
@@ -100,6 +100,7 @@ const organizationSchema = {
     streetAddress: company.address.street,
     postalCode: '915 01',
     addressLocality: 'Nové Mesto nad Váhom',
+    addressRegion: locale === 'en' ? 'Trenčín Region' : 'Trenčiansky kraj',
     addressCountry: 'SK',
   },
   hasMap: company.mapsLink,
