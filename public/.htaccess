@@ -1,0 +1,51 @@
+# Apache config for the static build on Websupport (svehlasro.sk).
+# Astro builds with format "file" (about.html), so clean URLs (/about) are mapped to .html here;
+# GitHub Pages did that on its own.
+
+Options -Indexes
+DirectoryIndex index.html
+# /en and /sk are both a folder and a page (en.html); serve the page instead of redirecting to /en/.
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# One canonical host: https, no www. TLS ends at Websupport's proxy, so %{HTTPS} is not
+# reliable here; only an explicit X-Forwarded-Proto of http triggers the redirect (no loop risk).
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://svehlasro.sk%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^ https://svehlasro.sk%{REQUEST_URI} [R=301,L,NE]
+
+# Old WordPress URLs (inventory from page-sitemap.xml, 2026-11-21) → new pages, permanent.
+RewriteRule ^sk/stroje/?$   /machines [R=301,L,NC]
+RewriteRule ^sk/kontakty/?$ /contact  [R=301,L,NC]
+RewriteRule ^sk/sluzby/?$   /         [R=301,L,NC]
+RewriteRule ^sk/$           /         [R=301,L]
+RewriteRule ^(wp-admin|wp-content|wp-includes|feed)(/.*)?$ / [R=301,L,NC]
+RewriteRule ^wp-login\.php$ / [R=301,L,NC]
+
+# Drop a trailing slash so /about/ and /about are one URL (trailingSlash: "never").
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Clean URLs: /about → about.html, /en/about → en/about.html.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Long cache for hashed build assets, none for HTML.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>
