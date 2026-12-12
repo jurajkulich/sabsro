@@ -16,8 +16,9 @@ const sitemapLocales = {
   en: "en",
 };
 const redirectDefaultLocale = false;
-const site = process.env.SITE_URL || "https://jurajkulich.github.io";
-const configuredBase = process.env.BASE_PATH || "/sabsro";
+// Production is svehlasro.sk at the root (Websupport); SITE_URL / BASE_PATH override it for other hosts.
+const site = process.env.SITE_URL || "https://svehlasro.sk";
+const configuredBase = process.env.BASE_PATH || "/";
 const base = configuredBase.startsWith("/")
   ? configuredBase.replace(/\/+$/, "") || "/"
   : `/${configuredBase.replace(/\/+$/, "")}`;

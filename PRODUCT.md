@@ -33,7 +33,7 @@ A real, owner-run manufacturing company, not a broker or a faceless platform. It
 - **Services:** CNC milling, CNC turning, drilling and tapping, manual milling, cutting (band saws), grooving, surface finishing through partners (anodizing, nitriding, hardening, blasting), welding, and local delivery (Peugeot Boxer, 3300 mm platform). Materials: steel, stainless steel, aluminium, copper alloys, technical plastics. Focus is on prototypes and small series.
 - **Machine park** (content in `src/content/team/`): Doosan DNM6700, MAS MCV 1016, MCV 800, FNG40 CNC, Trens SBL 300, SE 520, SBX 500, SN 50, SN 500, SV18, Eastar 300, and Bianco 370 / Pegas saws.
 - **Industries served** (from the ticker): energy, food-processing machinery, automation lines, maintenance spare parts, fixtures and clamping, custom one-offs.
-- **Stack:** Astro 7 static site, Tailwind 4, `astro-i18n-aut`. Slovak is the default locale (`/`) and English lives at `/en`. Deployed to GitHub Pages under base path `/sabsro`.
+- **Stack:** Astro 7 static site, Tailwind 4, `astro-i18n-aut`. Slovak is the default locale (`/`) and English lives at `/en`. Deployed as static files to Websupport (Apache) at https://svehlasro.sk, served from the root.
 - **Language:** every piece of user-facing copy ships in both SK and EN.
 
 ## Brand Commitments
